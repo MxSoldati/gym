@@ -1,0 +1,21 @@
+meta {
+  name: Replace Day Exercises - Empty List (400)
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/routines/days/{{dayId}}/exercises
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "exercises": []
+  }
+}

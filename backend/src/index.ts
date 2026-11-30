@@ -3,6 +3,7 @@ import express, { NextFunction, Request, Response } from 'express';
 import cors from 'cors';
 import { checkDatabaseConnection } from './config/db';
 import authRoutes from './routes/auth.routes';
+import routinesRoutes from './routes/routines.routes';
 import { AppError } from './types/errors';
 
 const app = express();
@@ -31,6 +32,7 @@ app.get('/api/health', async (_req: Request, res: Response) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/routines', routinesRoutes);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ message: 'Ruta no encontrada.' });

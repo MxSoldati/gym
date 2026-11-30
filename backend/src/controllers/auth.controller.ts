@@ -4,8 +4,19 @@ import { getUserById, loginUser, updateActivePhase } from '../services/auth.serv
 import { AppError } from '../types/errors';
 
 const loginSchema = z.object({
-  username: z.string().trim().min(1, 'Ingresá tu nombre de usuario.'),
-  password: z.string().min(1, 'Ingresá tu contraseña.'),
+  username: z
+    .string({
+      required_error: 'Ingresá tu nombre de usuario.',
+      invalid_type_error: 'El nombre de usuario debe ser texto.',
+    })
+    .trim()
+    .min(1, 'Ingresá tu nombre de usuario.'),
+  password: z
+    .string({
+      required_error: 'Ingresá tu contraseña.',
+      invalid_type_error: 'La contraseña debe ser texto.',
+    })
+    .min(1, 'Ingresá tu contraseña.'),
 });
 
 const updatePhaseSchema = z.object({

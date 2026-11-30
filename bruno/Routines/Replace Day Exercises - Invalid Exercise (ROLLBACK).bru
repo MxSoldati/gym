@@ -1,0 +1,36 @@
+meta {
+  name: Replace Day Exercises - Invalid Exercise (ROLLBACK)
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/routines/days/{{dayId}}/exercises
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "exercises": [
+      {
+        "exercise_id": 7,
+        "order_index": 1,
+        "target_sets": 4,
+        "target_reps": "6",
+        "rest_seconds": 120
+      },
+      {
+        "exercise_id": 9999,
+        "order_index": 2,
+        "target_sets": 3,
+        "target_reps": "8",
+        "rest_seconds": 90
+      }
+    ]
+  }
+}

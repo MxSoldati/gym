@@ -1,0 +1,29 @@
+meta {
+  name: Create Routine Day
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/routines/days
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "phase": "strength",
+    "name": "Fuerza C — Prueba",
+    "order_index": 3
+  }
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.day && res.body.day.id) {
+    bru.setEnvVar("dayId", String(res.body.day.id));
+  }
+}
